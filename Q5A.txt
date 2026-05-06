@@ -1,0 +1,82 @@
+DROP DATABASE IF EXISTS ShoppingDB; 
+
+CREATE DATABASE ShoppingDB; 
+
+USE ShoppingDB; 
+
+CREATE TABLE Customer ( 
+c_id INT PRIMARY KEY, 
+name VARCHAR(50) NOT NULL, 
+address VARCHAR(100), 
+phno VARCHAR(15), 
+email VARCHAR(100) UNIQUE 
+); 
+
+SELECT * FROM Customer; 
+
+CREATE TABLE Product ( 
+p_id INT PRIMARY KEY, 
+pname VARCHAR(50) NOT NULL, 
+c_id INT, 
+price INT NOT NULL  CHECK (price > 0), 
+qty INT CHECK (qty >= 1), 
+FOREIGN KEY (c_id) REFERENCES Customer(c_id) ON DELETE CASCADE 
+); 
+
+SELECT * FROM Product; 
+
+INSERT INTO Customer VALUES 
+(1,'Shreyash','Pune','9876543210','shreyash@gmail.com'), 
+(2,'Hrushikesh','Mumbai','9876543211','hrushi@gmail.com'), 
+(3,'Siddharth','Delhi','9876543212','sid@gmail.com'), 
+(4,'Prathmesh','Chennai','9876543213','prathmesh@gmail.com'), 
+(5,'Harshal','Pune','9876543214','harshal@gmail.com'), 
+(6,'Avishkar','Nagpur','9876543215','avishkar@gmail.com'), 
+(7,'Om','Nashik','9876543216','om@gmail.com'), 
+(8,'Yash','Pune','9876543217','yash@gmail.com'); 
+
+SELECT * FROM Customer; 
+
+INSERT INTO Product VALUES 
+(101,'Laptop',1,50000,2), 
+(102,'Mobile',2,20000,3), 
+(103,'Headphones',3,2000,5), 
+(104,'Keyboard',4,1500,4), 
+(105,'Mouse',5,800,6), 
+(106,'Monitor',6,12000,2), 
+(107,'Printer',7,7000,1), 
+(108,'Tablet',8,25000,3); 
+
+SELECT * FROM Product; 
+
+INSERT INTO Customer VALUES (9,NULL,'Pune','9876543218','test@gmail.com');
+ 
+INSERT INTO Customer VALUES (10,'Test','Pune','9876543219','shreyash@gmail.com');
+ 
+INSERT INTO Product VALUES (109,'Invalid',1,-5000,2);
+ 
+INSERT INTO Product VALUES (110,'InvalidQty',1,5000,0); 
+
+INSERT INTO Product VALUES (111,'InvalidFK',99,5000,2); 
+
+DELETE FROM Customer WHERE c_id=1; 
+
+SELECT * FROM Customer; 
+
+SELECT * FROM Product; 
+
+ALTER TABLE Product ADD discount INT; 
+
+SELECT * FROM Product; 
+
+RENAME TABLE Product TO Product_Details; 
+
+SELECT * FROM Product_Details; 
+
+TRUNCATE TABLE Product_Details; 
+
+SELECT * FROM Product_Details; 
+
+DROP TABLE Product_Details; 
+
+SHOW TABLES; 

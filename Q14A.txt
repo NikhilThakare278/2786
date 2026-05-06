@@ -1,0 +1,118 @@
+DROP DATABASE IF EXISTS BankSetDB;
+CREATE DATABASE BankSetDB;
+USE BankSetDB;
+
+CREATE TABLE Customer (
+    cname VARCHAR(50) PRIMARY KEY
+);
+
+CREATE TABLE Account (
+    accno INT PRIMARY KEY,
+    branch_name VARCHAR(50),
+    balance INT
+);
+
+CREATE TABLE Loan (
+    loanno INT PRIMARY KEY,
+    branch_name VARCHAR(50),
+    amount INT
+);
+
+CREATE TABLE Depositor (
+    cname VARCHAR(50),
+    accno INT,
+    FOREIGN KEY (cname) REFERENCES Customer(cname),
+    FOREIGN KEY (accno) REFERENCES Account(accno)
+);
+
+CREATE TABLE Borrower (
+    cname VARCHAR(50),
+    loanno INT,
+    FOREIGN KEY (cname) REFERENCES Customer(cname),
+    FOREIGN KEY (loanno) REFERENCES Loan(loanno)
+);
+
+CREATE TABLE Branch (
+    branch_name VARCHAR(50) PRIMARY KEY,
+    city VARCHAR(50),
+    assets INT
+);
+
+INSERT INTO Customer VALUES
+('Shreyash'),
+('Hrushikesh'),
+('Siddharth'),
+('Prathmesh'),
+('Harshal');
+
+INSERT INTO Account VALUES
+(101,'Perryridge',5000),
+(102,'Brooklyn',7000),
+(103,'Perryridge',6000),
+(104,'Nagpur',8000),
+(105,'Mumbai',9000);
+
+INSERT INTO Loan VALUES
+(201,'Perryridge',3000),
+(202,'Brooklyn',4000),
+(203,'Nagpur',2000),
+(204,'Perryridge',5000),
+(205,'Mumbai',6000);
+
+INSERT INTO Depositor VALUES
+('Shreyash',101),
+('Hrushikesh',102),
+('Siddharth',103),
+('Prathmesh',104),
+('Harshal',105);
+
+INSERT INTO Borrower VALUES
+('Shreyash',201),
+('Hrushikesh',202),
+('Siddharth',203),
+('Prathmesh',204),
+('Harshal',205);
+
+INSERT INTO Branch VALUES
+('Perryridge','Pune',50000),
+('Brooklyn','Mumbai',40000),
+('Nagpur','Nagpur',30000),
+('Mumbai','Mumbai',60000),
+('Delhi','Delhi',70000);
+
+SELECT * FROM Customer;
+SELECT * FROM Depositor;
+SELECT * FROM Borrower;
+
+SELECT cname FROM Depositor
+UNION
+SELECT cname FROM Borrower;
+
+SELECT cname FROM Depositor
+WHERE cname IN (
+    SELECT cname FROM Borrower
+);
+
+SELECT cname FROM Depositor
+WHERE cname NOT IN (
+    SELECT cname FROM Borrower
+);
+
+SELECT b.cname, l.loanno, l.amount
+FROM Borrower b, Loan l
+WHERE b.loanno = l.loanno;
+
+SELECT DISTINCT b1.branch_name
+FROM Branch b1
+WHERE b1.assets > SOME (
+    SELECT b2.assets
+    FROM Branch b2
+    WHERE b2.branch_name='Brooklyn'
+);
+
+SELECT c.cname
+FROM Borrower b, Loan l, Customer c
+WHERE b.loanno = l.loanno
+AND b.cname = c.cname
+AND l.branch_name='Perryridge'
+ORDER BY c.cname;

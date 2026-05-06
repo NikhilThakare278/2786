@@ -1,0 +1,122 @@
+DROP DATABASE IF EXISTS EmpDB;
+CREATE DATABASE EmpDB;
+USE EmpDB;
+
+CREATE TABLE Employee (
+    ename VARCHAR(50) PRIMARY KEY,
+    street VARCHAR(50),
+    city VARCHAR(50)
+);
+
+CREATE TABLE Company (
+    cname VARCHAR(50) PRIMARY KEY,
+    city VARCHAR(50)
+);
+
+CREATE TABLE Works (
+    ename VARCHAR(50),
+    cname VARCHAR(50),
+    salary INT,
+    FOREIGN KEY (ename) REFERENCES Employee(ename),
+    FOREIGN KEY (cname) REFERENCES Company(cname)
+);
+
+CREATE TABLE Manages (
+    ename VARCHAR(50),
+    manager_name VARCHAR(50),
+    FOREIGN KEY (ename) REFERENCES Employee(ename)
+);
+
+SELECT * FROM Employee;
+SELECT * FROM Company;
+SELECT * FROM Works;
+SELECT * FROM Manages;
+
+INSERT INTO Employee VALUES
+('Shreyash','Street1','Pune'),
+('Hrushikesh','Street2','Mumbai'),
+('Siddharth','Street3','Nagpur'),
+('Prathmesh','Street4','Delhi'),
+('Harshal','Street5','Pune');
+
+INSERT INTO Company VALUES
+('First Bank Corporation','Mumbai'),
+('Small Bank Corporation','Nagpur'),
+('ABC Corp','Pune'),
+('XYZ Ltd','Delhi'),
+('Global Bank','Mumbai');
+
+INSERT INTO Works VALUES
+('Shreyash','First Bank Corporation',12000),
+('Hrushikesh','ABC Corp',8000),
+('Siddharth','Small Bank Corporation',15000),
+('Prathmesh','First Bank Corporation',20000),
+('Harshal','XYZ Ltd',9000);
+
+INSERT INTO Manages VALUES
+('Shreyash','Prathmesh'),
+('Hrushikesh','Shreyash'),
+('Siddharth','Prathmesh'),
+('Prathmesh','Harshal'),
+('Harshal','Shreyash');
+
+SELECT * FROM Employee;
+SELECT * FROM Company;
+SELECT * FROM Works;
+SELECT * FROM Manages;
+
+SELECT ename
+FROM Works
+WHERE cname='First Bank Corporation';
+
+SELECT ename
+FROM Works
+WHERE cname <> 'First Bank Corporation';
+
+SELECT cname
+FROM Works
+GROUP BY cname
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+
+SELECT DISTINCT c1.cname
+FROM Company c1
+WHERE NOT EXISTS (
+    SELECT city
+    FROM Company
+    WHERE cname='Small Bank Corporation'
+    AND city NOT IN (
+        SELECT city
+        FROM Company c2
+        WHERE c2.cname = c1.cname
+    )
+);
+
+SELECT e.*
+FROM Employee e, Works w
+WHERE e.ename=w.ename
+AND w.salary>10000;
+
+UPDATE Works
+SET salary = salary * 1.10
+WHERE cname='First Bank Corporation';
+
+SELECT * FROM Works;
+
+SELECT ename, manager_name
+FROM Manages;
+
+SELECT e.ename,e.street,e.city
+FROM Employee e, Works w
+WHERE e.ename=w.ename
+AND w.cname='First Bank Corporation'
+AND w.salary>10000;
+
+SELECT cname
+FROM Works
+GROUP BY cname
+HAVING AVG(salary) > (
+    SELECT AVG(salary)
+    FROM Works
+    WHERE cname='First Bank Corporation'
+);

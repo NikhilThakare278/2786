@@ -1,0 +1,79 @@
+DROP DATABASE IF EXISTS StudentDB;
+CREATE DATABASE StudentDB;
+USE StudentDB;
+
+CREATE TABLE Students (
+    sid INT PRIMARY KEY,
+    sname VARCHAR(50),
+    course VARCHAR(50),
+    marks INT
+);
+
+SELECT * FROM Students;
+
+INSERT INTO Students VALUES
+(1,'Shreyash','DBMS',85),
+(2,'Hrushikesh','OS',70),
+(3,'Siddharth','CN',90),
+(4,'Prathmesh','IOT',60),
+(5,'Harshal','DS',75);
+
+SELECT * FROM Students;
+
+UPDATE Students
+SET marks = marks + 5
+WHERE sid = 2;
+
+SELECT * FROM Students;
+
+DELETE FROM Students
+WHERE sid = 4;
+
+SELECT * FROM Students;
+
+SELECT sid,sname,marks,marks+10 AS Updated_Marks
+FROM Students;
+
+SELECT *
+FROM Students
+WHERE marks > 70 AND course='DBMS';
+
+SELECT sname
+FROM Students
+WHERE sname LIKE 'S%';
+
+SELECT LOWER(sname)
+FROM Students;
+
+SELECT CONCAT(sname,' - ',course)
+FROM Students;
+
+SELECT sname FROM Students
+UNION
+SELECT course FROM Students;
+
+CREATE USER 'student1'@'localhost'
+IDENTIFIED BY 'pass123';
+
+GRANT SELECT, INSERT
+ON StudentDB.* TO 'student1'@'localhost';
+
+REVOKE INSERT
+ON StudentDB.* FROM 'student1'@'localhost';
+
+START TRANSACTION;
+
+UPDATE Students
+SET marks = marks + 10
+WHERE sid = 1;
+
+SAVEPOINT sp1;
+
+DELETE FROM Students
+WHERE sid = 5;
+
+ROLLBACK TO sp1;
+
+COMMIT;
+
+SELECT * FROM Students;

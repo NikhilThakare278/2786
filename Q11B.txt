@@ -1,0 +1,62 @@
+DROP DATABASE IF EXISTS SalesDB;
+CREATE DATABASE SalesDB;
+USE SalesDB;
+
+CREATE TABLE Sales (
+    sale_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    region VARCHAR(50),
+    quantity INT,
+    price INT
+);
+
+SELECT * FROM Sales;
+
+INSERT INTO Sales VALUES
+(1,'Laptop','North',2,50000),
+(2,'Mobile','South',5,20000),
+(3,'Tablet','East',3,15000),
+(4,'Laptop','West',1,52000),
+(5,'Mobile','North',4,21000),
+(6,'Tablet','South',2,14000),
+(7,'Laptop','East',3,51000),
+(8,'Mobile','West',6,19000),
+(9,'Tablet','North',5,13000),
+(10,'Laptop','South',2,50000),
+(11,'Mobile','East',3,22000),
+(12,'Tablet','West',4,12000);
+
+SELECT * FROM Sales;
+
+SELECT product_name,
+SUM(quantity * price) AS Total_Sales
+FROM Sales
+GROUP BY product_name;
+
+SELECT region,
+AVG(quantity * price) AS Avg_Sales
+FROM Sales
+GROUP BY region;
+
+SELECT
+MAX(quantity * price) AS Highest_Sale,
+MIN(quantity * price) AS Lowest_Sale
+FROM Sales;
+
+SELECT product_name,
+region,
+SUM(quantity * price) AS Total_Sales
+FROM Sales
+GROUP BY product_name, region;
+
+SELECT product_name,
+SUM(quantity * price) AS Total_Sales
+FROM Sales
+GROUP BY product_name
+HAVING SUM(quantity * price) > 5000;
+
+SELECT region,
+AVG(quantity * price) AS Avg_Sales
+FROM Sales
+GROUP BY region
+HAVING AVG(quantity * price) < 100000;
